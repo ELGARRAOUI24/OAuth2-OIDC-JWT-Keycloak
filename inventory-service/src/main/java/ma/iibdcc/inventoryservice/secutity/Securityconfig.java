@@ -16,6 +16,13 @@ import java.util.Arrays;
 @Configuration
 @EnableWebSecurity
 public class Securityconfig {
+
+    public JwtAuthConverter jwtAuthConverter;
+
+    public Securityconfig(JwtAuthConverter jwtAuthConverter) {
+        this.jwtAuthConverter = jwtAuthConverter;
+    }
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         return httpSecurity
@@ -23,8 +30,10 @@ public class Securityconfig {
                 .sessionManagement(sm->sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .csrf(csrf->csrf.disable())
                 .headers(h->h.frameOptions(f->f.disable()))
-                .authorizeHttpRequests(re->re.requestMatchers("/api/**","/h2-console/**").permitAll())
+                .authorizeHttpRequests(re->re.requestMatchers("/h2-console/**").permitAll())
+                //.authorizeHttpRequests(re->re.requestMatchers("/api/products/**").hasAuthority("ADMIN"))
                 .authorizeHttpRequests(re->re.anyRequest().authenticated())
+                .oauth2ResourceServer(o2->o2.jwt(jwt->jwt.jwtAuthenticationConverter(jwtAuthConverter)))
                 .build();
     }
 
