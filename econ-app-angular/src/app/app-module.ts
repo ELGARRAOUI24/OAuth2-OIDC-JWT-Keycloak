@@ -8,6 +8,7 @@ import { Customers } from './ui/customers/customers';
 
 import { HttpClientModule } from '@angular/common/http';
 import {KeycloakAngularModule, KeycloakService} from 'keycloak-angular';
+import { Orders } from './ui/orders/orders';
 
 function initializeKeycloak(keycloak: KeycloakService) {
   return () =>
@@ -29,7 +30,8 @@ function initializeKeycloak(keycloak: KeycloakService) {
   declarations: [
     App,
     Products,
-    Customers
+    Customers,
+    Orders
   ],
   imports: [
     BrowserModule,
