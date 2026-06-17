@@ -21,19 +21,19 @@ public class InventoryServiceApplication {
     CommandLineRunner start(ProductRepository productRepository) {
         return args -> {
             productRepository.save(Product.builder()
-                    .id(UUID.randomUUID().toString())
+                    .id("P01")
                     .name("Printer")
                     .price(1200)
                     .quantity(20)
                     .build());
             productRepository.save(Product.builder()
-                    .id(UUID.randomUUID().toString())
+                    .id("P02")
                     .name("Smart Phone")
                     .price(2300)
                     .quantity(27)
                     .build());
             productRepository.save(Product.builder()
-                    .id(UUID.randomUUID().toString())
+                    .id("P03")
                     .name("Ordinateur")
                     .price(4000)
                     .quantity(43)
