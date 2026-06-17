@@ -1,5 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-orders',
@@ -9,7 +10,7 @@ import {HttpClient} from '@angular/common/http';
 })
 export class Orders implements OnInit{
   public orders : any;
-  constructor(private http : HttpClient) {
+  constructor(private http : HttpClient, private router : Router) {
   }
 
   ngOnInit(){
@@ -21,5 +22,9 @@ export class Orders implements OnInit{
         console.log(err);
       }
     })
+  }
+
+  getOrderDetails(id:any) {
+    this.router.navigateByUrl("/order-details/"+id);
   }
 }
